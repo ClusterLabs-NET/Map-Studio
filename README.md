@@ -1,51 +1,50 @@
 # Map Studio
 
-Choose an area on the world map and compose a print in your browser. The Studio uses the QGIS installation and Master Map project on this Mac.
+Map Studio is a browser-based print compositor backed by QGIS. Draw an area on the world map, style its terrain and linework, and export it for printing or editing in vector design software.
 
-## Source and local use
+[Download the source package](map-studio-source.zip) to edit or run the application locally. The root Dockerfile builds directly from this package.
 
-The complete editable application is in [map-studio-source.zip](map-studio-source.zip). It includes the Python QGIS worker, browser interface, third-party licences, and its own Dockerfile. Unzip it to work on the application. The root Dockerfile builds directly from the checked-in archive.
+## Design a print
 
-## Start the Studio
+1. Pan, zoom, or search. Choose **Draw area** to drag a crop or **Use map view** to capture the visible area.
+2. Set the paper size, margin, orientation, and crop shape. Presets include A-series paper, 30 × 40 cm, and 50 × 70 cm.
+3. Choose a palette and switch map layers on or off. The relief slider sits under **Shaded relief**. Where the elevation coverage supports it, contours can be traced at 10, 20, 25, or 50 metre elevation intervals.
+4. Set the crop with the scroll wheel, zoom slider, or an exact print scale. Drag the map to move it inside the fixed paper frame. Save a layout in **Saved maps** to reuse it.
 
-Double-click **Start Map Store.command** and keep its Terminal window open while you work. The Studio opens at <http://127.0.0.1:8765>. Press Control-C in Terminal to stop it.
+## Export
 
-## Compose and save a map
-
-1. Search for a country, a Master Map city, or coordinates. Zoom to the place you want, then click to centre a selection, drag a rectangle with **Draw area**, or select **Use map view**.
-2. Choose **Continue to print**. QGIS reuses prepared Master Map data where it covers the selection. For a new area it prepares and caches the available map data.
-3. Pick a paper size such as A3, A2, 30 × 40 cm, or 50 × 70 cm. You can enter custom dimensions. Set the orientation and map crop separately from the paper size, then pan, zoom, draw a tighter crop, or enter an exact scale.
-4. Set the palette, paper colour, relief strength, and visible layers. The data panel identifies the actual building, street, water, green-space, and elevation sources available for the area. Detailed new city crops use OpenStreetMap and eligible Global Building Atlas footprints where available, with Overture as a fallback. Wide regional crops use Natural Earth for features appropriate to that scale.
-5. Use **Save map** to name the print and reopen it from **Saved maps**. The Studio keeps saved recipes across browser and server restarts. You can also open a recipe JSON from an export.
-
-## Export for print
-
-Choose **300**, **600**, or **1200 dpi**. The starting setting is 600 dpi. DPI sets the pixel density of the paper and relief. The original elevation source determines ground detail. Streets, buildings, contour lines, and other vector features stay sharp at any print resolution.
-
-- **Illustrator ZIP** includes editable SVG linework, a full-artboard lossless TIFF at the selected dpi, a combined print PDF, a smaller visual proof, the recipe, and source credits.
-- **SVG** contains the grouped vector layers at the chosen artboard size.
-- **PDF** combines the selected-resolution paper and relief with vector features.
-- **PNG** contains the flattened map at full artboard size and the selected dpi.
-
-Each download is also available in its own folder under **Exports**. To assemble the ZIP in Illustrator, open the SVG, place the TIFF behind the vectors at the full artboard size, and align both to the top-left corner. Use the included proof to check alignment. Preserve the artboard size when printing to keep the map scale.
-
-New areas can fetch public geographic data over the internet. Rendering and storage run locally, without model calls.
-
-## Host Map Studio
-
-Build the Docker image on a Linux host or use a Docker web service. Run a single instance with persistent storage at `/var/data`. Put the service behind an HTTPS proxy that preserves the requested Host header. The container listens on port 10000 by default and returns an unauthenticated health check at `/healthz`.
-
-Set these values in the host’s environment settings.
-
-| Setting | Value |
+| Format | Contents |
 | --- | --- |
-| `MAP_STUDIO_PUBLIC_ORIGIN` | The exact HTTPS origin, such as `https://mapstudio.clusterlabs.net` |
-| `MAP_STUDIO_ACCESS_CODE` | The private access code |
-| `MAP_STUDIO_SESSION_SECRET` | A separate random secret of at least 32 bytes |
-| `MAP_STORE_PROJECT` | Optional path to a mounted `Master Map.qgz` and its adjacent `Data` folder |
+| SVG | Editable vector overlays at the print dimensions |
+| PDF | Vector overlays with aligned raster relief |
+| PNG | Flattened print at the selected resolution |
+| Illustrator ZIP | SVG, lossless TIFF, PDF, screen proof, recipe, and source credits |
 
-Keep the two secrets in your host’s secret settings. Generate the session secret with `openssl rand -hex 32`. The Studio limits failed access attempts and grants a 12-hour browser session after sign-in. Changing either secret invalidates existing sessions.
+Choose 300, 600, or 1200 dpi for raster output. The elevation grid determines the underlying terrain detail. The contour interval controls the height difference between lines. Each job is written to a separate folder under `Exports`.
 
-A fresh deployment starts with the world picker and prepares data for each selection. Mount Master Map as read-only storage to bring across the existing city collection. Saved maps, area caches, and export files are written to the persistent volume. You can continue to use the Mac Studio through its launcher, or set `MAP_STORE_PROJECT` when the Master Map project is elsewhere.
+## Geographic data
 
-Once the host has assigned an address, add `mapstudio.clusterlabs.net` as a custom domain there. In the Squarespace DNS settings for `clusterlabs.net`, add the host-provided record for `mapstudio`. Wait for the host to verify DNS and issue its certificate, then test sign-in and an export through the custom domain.
+Building footprints come from the [ODbL polygon release of Global Building Atlas](https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon). The studio keeps Atlas geometries as supplied and leaves gaps where Atlas coverage is unavailable. OpenStreetMap provides the street map and other available context features. Natural Earth supplies the world overview. Local elevation is drawn from Copernicus DEM, and large regional maps may use NOAA ETOPO. Source acknowledgements travel with the export.
+
+## Run locally
+
+Install QGIS 3.44 LTR with PyQGIS and GDAL, including the Parquet driver. The QGIS Python environment also needs NumPy, SciPy, Shapely, and Requests. Run:
+
+```sh
+python3 studio.py --open
+```
+
+Use `MAP_STORE_QGIS_PYTHON` to point to a separate PyQGIS interpreter. A prepared QGIS collection can be loaded with `--project /path/to/Master Map.qgz` when its adjacent `Data` folder follows the catalog structure. The world picker also works with a fresh installation.
+
+## Deploy behind HTTPS
+
+Build the supplied Dockerfile and run the service behind an HTTPS proxy that preserves the original Host header. Use a persistent volume at `/var/data` for saved maps, cached layers, and exports. The default port is 10000 in Docker and the health endpoint is `/healthz`.
+
+| Environment variable | Purpose |
+| --- | --- |
+| `MAP_STUDIO_PUBLIC_ORIGIN` | Exact HTTPS address, such as `https://maps.example.org` |
+| `MAP_STUDIO_ACCESS_CODE` | Private access code for the print workspace |
+| `MAP_STUDIO_SESSION_SECRET` | Independent random secret of at least 32 bytes |
+| `MAP_STORE_PROJECT` | Optional path to a mounted prepared QGIS collection |
+
+Set secrets in the host environment. Point the domain’s DNS record to the host or tunnel after the proxy is ready.
