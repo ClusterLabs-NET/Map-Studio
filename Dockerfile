@@ -2,7 +2,7 @@ FROM mambaorg/micromamba:2.5.0
 
 RUN micromamba install --yes --name base \
       --channel conda-forge/label/qgis_ltr --channel conda-forge \
-      qgis=3.44.15 python=3.13 libgdal-arrow-parquet shapely requests numpy scipy \
+      qgis=3.44.15 python=3.13 libgdal-arrow-parquet shapely requests numpy scipy curl \
     && micromamba clean --all --yes
 
 ENV QT_QPA_PLATFORM=offscreen \
