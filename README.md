@@ -11,12 +11,13 @@ Map Studio creates editable basemaps for architecture, design and research. Sear
 
 | Format | Contents |
 | --- | --- |
+| DXF and DWG | Editable CAD model-space geometry in metres, with named layers and contour elevations when available |
 | SVG | Editable vector map at the selected sheet size |
 | PDF | Scaled map with vector layers and aligned relief |
 | PNG | Composited map image at 300, 600, or 1200 dpi |
-| Illustrator ZIP | Individual SVG layers, standard TIFF relief tiles, a scaled PDF, a preview, map settings, credits, and an assembly script |
+| Complete ZIP | DXF, DWG, individual SVG layers, PNG, PDF, TIFF relief tiles, two preview sizes, coordinate and recipe files, credits, and an Illustrator assembly script |
 
-Extract the entire Illustrator ZIP. In Illustrator choose **File → Scripts → Other Script** and open **Assemble map in Illustrator.jsx**. Keep the Relief folder alongside the assembled document so its links continue to work.
+Extract the complete ZIP and open `Start here.txt`. `CAD coordinates.json` records the projected CRS, bounds and units. In Illustrator choose **File → Scripts → Other Script** and open **Assemble map in Illustrator.jsx**. Keep the Relief folder alongside the assembled document so its links continue to work.
 
 ## Geographic data
 
@@ -32,6 +33,8 @@ This dataset is produced by Google. GEM-15 v1.1 is licensed under CC BY 4.0.
 python3 studio.py --open
 ```
 
+For DWG export, install [GNU LibreDWG](https://www.gnu.org/software/libredwg/) 0.15 so `dxf2dwg` is on PATH. On macOS, Homebrew provides `brew install libredwg`. The Docker build includes the converter. ZIP exports identify when DWG is unavailable.
+
 Use `MAP_STORE_QGIS_PYTHON` to specify a separate interpreter. Optionally pass `--project /path/to/Master Map.qgz` to load a prepared collection with its adjacent `Data` folder.
 
 ## Run on a server
@@ -46,5 +49,6 @@ Build the supplied Dockerfile and run it behind HTTPS with a persistent volume a
 | `MAP_STORE_PROJECT` | Optional path to a mounted prepared map collection |
 | `MAP_STUDIO_OSM_ARCHIVE` | Optional compatible PMTiles URL for street and context data |
 | `MAP_STUDIO_GEM15_DIR` | Optional local GEM-15 catalog and tile directory |
+| `MAP_STUDIO_DXF2DWG` | Optional path to the LibreDWG converter executable |
 
 Set secrets in the host environment. Use separate workspaces for development and hosted use. For repeated orders in a region, store the corresponding map data close to the server and benchmark preview and export time at the intended crop sizes.
