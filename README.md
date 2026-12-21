@@ -9,7 +9,7 @@ Map Studio creates editable basemaps for architecture, design and research. Expl
 3. **Layout**. New maps start in landscape. **Sheet size** offers paper presets, custom dimensions, and ratios including 16:9, 16:10, 21:9, 3:2, 4:3, and 1:1. Shape, crop, coordinates, scale, margins, and 300, 600, or 1200 dpi raster resolution are visible in the tab.
 4. **Export**. Download an individual format or choose **ZIP** for the complete package. Use **Saved maps** to keep or reopen your settings.
 
-The information button at the top right opens **About Map Studio**, with the build number and a link to Cluster Labs. The globe uses [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/examples/display-a-globe-with-a-vector-map/). Browsers without WebGL use the flat map. The globe and streets serve as selection context. The editor and export use the geographic data for the selected area.
+The information button at the top right opens **About Map Studio**, with the build number and a link to Cluster Labs. The world view uses a high-resolution Natural Earth globe with [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/examples/display-a-globe-with-a-vector-map/). Configure a Map Studio public token to use the [Mapbox Outdoors globe](https://docs.mapbox.com/map-styles/reference/outdoors/) from Geography of Human Conflict, with Map Studio’s country boundary overlay. The local globe remains available when that provider is unavailable. Browsers without WebGL use the flat map. The editor renders lossless previews at the screen’s pixel density, up to a 2,800-pixel artboard. Export resolution is set separately.
 
 ### Terrain and contours
 
@@ -59,7 +59,9 @@ Build the supplied Dockerfile and run it behind HTTPS with a persistent volume a
 | `MAP_STUDIO_GEM15_DIR` | Optional local GEM-15 catalog and tile directory |
 | `MAP_STUDIO_DXF2DWG` | Optional path to the LibreDWG converter executable |
 
-Set secrets in the host environment. Use separate workspaces for development and hosted use. For repeated orders in a region, store the corresponding map data close to the server and benchmark preview and export time at the intended crop sizes.
+The hosted root serves a public product page with canonical metadata, a sharing image and WebApplication structured data. It serves `/robots.txt`, `/sitemap.xml`, and `/llms.txt` from the configured public origin. Sign-in, saved maps, exports and map generation still require workspace access.
+
+Set application secrets in the host environment. The optional Mapbox public token is sent only to the authenticated workspace and used by the browser for map requests. Use separate workspaces for development and hosted use. For repeated orders in a region, store the corresponding map data close to the server and benchmark preview and export time at the intended crop sizes.
 
 ## Keeping the README current
 
