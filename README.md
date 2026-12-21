@@ -4,10 +4,16 @@ Map Studio creates editable basemaps for architecture, design and research. Sear
 
 ## Build a basemap
 
-1. **Area**. Select an area on the map. Use **Draw area** for a custom boundary or **Use map view** for the current extent.
-2. **Layers**. Choose a palette and enable the map layers you want. Under **Contours**, select the terrain source and contour interval. GEM-15 supplies a 15 m horizontal elevation grid, and a 10 m contour interval means 10 m of elevation change between lines. Auto selects an interval for the crop. Use **Layer styles** for line weights and colours.
-3. **Layout**. New maps start in landscape. Choose a paper size, aspect ratio, or custom dimensions. The tab also exposes crop, coordinates, scale, and raster resolution. Save map settings to return to them later.
-4. **Export**. Download the map as individual files or as a layered Illustrator package.
+1. **Area**. Draw a boundary, or select **Use map view** for the visible extent. Select **Create basemap** to open the editor.
+2. **Layers**. This tab opens first. Set the palette and background in **Appearance**, then turn map layers on or off. Use **Layer styles** for per-layer colours and line weights.
+3. **Layout**. New maps start in landscape. **Sheet size** offers paper presets, custom dimensions, and ratios including 16:9, 16:10, 21:9, 3:2, 4:3, and 1:1. Shape, crop, coordinates, scale, margins, and 300, 600, or 1200 dpi raster resolution are visible in the tab.
+4. **Export**. Download an individual format or choose **ZIP** for the complete package. Use **Saved maps** to keep or reopen your settings.
+
+### Terrain and contours
+
+Under **Contours**, choose the terrain source for both contours and shaded relief. Select **Auto** to use the map's automatic interval, or choose 10, 20, 25, or 50 m where available. For example, **Google GEM-15 · 15 m** with a **10 m** contour interval traces lines at 10 m elevation steps using Google's 15 m horizontal elevation grid.
+
+## Exports
 
 | Format | Contents |
 | --- | --- |
@@ -17,11 +23,11 @@ Map Studio creates editable basemaps for architecture, design and research. Sear
 | PNG | Composited map image at 300, 600, or 1200 dpi |
 | Complete ZIP | DXF, DWG, individual SVG layers, PNG, PDF, TIFF relief tiles, two preview sizes, coordinate and recipe files, credits, and an Illustrator assembly script |
 
-Extract the complete ZIP and open `Start here.txt`. `CAD coordinates.json` records the projected CRS, bounds and units. In Illustrator choose **File → Scripts → Other Script** and open **Assemble map in Illustrator.jsx**. Keep the Relief folder alongside the assembled document so its links continue to work.
+Extract the complete ZIP and open `Start here.txt`. `CAD coordinates.json` records the projected coordinate system, bounds, drawing units and layers. `Print recipe.json` can reopen the setup in Map Studio. `Assembly and credits.txt` lists the exported crop, relevant layer sources, and their citation and reuse terms. In Illustrator choose **File → Scripts → Other Script** and open **Assemble map in Illustrator.jsx**. Keep the Relief folder alongside the assembled document so its links continue to work.
 
 ## Geographic data
 
-Building footprints use the [ODbL subset of Global Building Atlas](https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon). OpenStreetMap supplies streets and other context through Protomaps. The **Retry street data** action is available after a street fetch fails. Natural Earth supplies the world overview. Elevation sources include Copernicus DEM, Google GEM-15 and, for some wide areas, NOAA ETOPO. Export credits identify the selected crop and layers, along with their source citations and rights.
+Building footprints use the [ODbL subset of Global Building Atlas](https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon). OpenStreetMap supplies streets and other context through Protomaps. The **Retry street data** action is available after a street fetch fails. Natural Earth supplies the world overview. Elevation sources include Copernicus DEM, Google GEM-15 and, for some wide areas, NOAA ETOPO.
 
 This dataset is produced by Google. GEM-15 v1.1 is licensed under CC BY 4.0.
 
@@ -52,3 +58,7 @@ Build the supplied Dockerfile and run it behind HTTPS with a persistent volume a
 | `MAP_STUDIO_DXF2DWG` | Optional path to the LibreDWG converter executable |
 
 Set secrets in the host environment. Use separate workspaces for development and hosted use. For repeated orders in a region, store the corresponding map data close to the server and benchmark preview and export time at the intended crop sizes.
+
+## Keeping the README current
+
+Update this README in the same commit as changes to the interface, supported formats, data sources, or setup. Include the matching README in `map-studio-source.zip` whenever publishing a new package.
