@@ -29,7 +29,7 @@ Extract the complete ZIP and open `Start here.txt`. `CAD coordinates.json` recor
 
 ## Geographic data
 
-Building footprints use the [ODbL subset of Global Building Atlas](https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon). OpenStreetMap supplies streets and other context through Protomaps. The **Retry street data** action is available after a street fetch fails. Natural Earth supplies the world overview. Elevation sources include Copernicus DEM, Google GEM-15 and, for some wide areas, NOAA ETOPO.
+Building footprints use the [ODbL subset of Global Building Atlas](https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon). OpenStreetMap supplies streets and other context through Protomaps. The **Retry street data** action is available after a street fetch fails. [Natural Earth](https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-1/) supplies the globe’s shaded land cover and its country boundaries. OpenStreetMap supplies the street view for site selection. Elevation sources include Copernicus DEM, Google GEM-15 and, for some wide areas, NOAA ETOPO.
 
 This dataset is produced by Google. GEM-15 v1.1 is licensed under CC BY 4.0.
 
