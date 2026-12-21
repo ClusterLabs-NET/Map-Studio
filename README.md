@@ -1,13 +1,15 @@
 # Map Studio
 
-Map Studio creates editable basemaps for architecture, design and research. Search for a city or enter coordinates, select an area, and choose the layers you need for your site or neighbourhood.
+Map Studio creates editable basemaps for architecture, design and research. Explore the world, select an area, and choose the layers you need for your site or neighbourhood. A [Cluster Labs](https://clusterlabs.net/) project.
 
 ## Build a basemap
 
-1. **Area**. Draw a boundary, or select **Use map view** for the visible extent. Select **Create basemap** to open the editor.
+1. **Area**. Drag to rotate the globe. Zoom in to see streets, search for a city or country, or enter latitude and longitude. Choose **Draw area** to draw a rectangle top-down, or **Use map view** for the current extent. Select **Create basemap** to open the editor.
 2. **Layers**. This tab opens first. Set the palette and background in **Appearance**, then turn map layers on or off. Use **Layer styles** for per-layer colours and line weights.
 3. **Layout**. New maps start in landscape. **Sheet size** offers paper presets, custom dimensions, and ratios including 16:9, 16:10, 21:9, 3:2, 4:3, and 1:1. Shape, crop, coordinates, scale, margins, and 300, 600, or 1200 dpi raster resolution are visible in the tab.
 4. **Export**. Download an individual format or choose **ZIP** for the complete package. Use **Saved maps** to keep or reopen your settings.
+
+The information button at the top right opens **About Map Studio**, with the build number and a link to Cluster Labs. The globe uses [MapLibre GL JS](https://maplibre.org/maplibre-gl-js/docs/examples/display-a-globe-with-a-vector-map/). Browsers without WebGL use the flat map. The globe and streets serve as selection context. The editor and export use the geographic data for the selected area.
 
 ### Terrain and contours
 
@@ -61,4 +63,4 @@ Set secrets in the host environment. Use separate workspaces for development and
 
 ## Keeping the README current
 
-Update this README in the same commit as changes to the interface, supported formats, data sources, or setup. Include the matching README in `map-studio-source.zip` whenever publishing a new package.
+Update this README and the displayed build number when publishing changes to the interface, supported formats, data sources, or setup. Include the matching README in `map-studio-source.zip` whenever publishing a new package.
