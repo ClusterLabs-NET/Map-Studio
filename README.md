@@ -1,4 +1,4 @@
-# Map Studio
+# Map Studio | Basemaps for the World
 
 Map Studio creates editable basemaps for architecture, design and research. Explore the world, select an area, and choose the layers you need for your site or neighbourhood. A [Cluster Labs](https://clusterlabs.net/) project.
 
