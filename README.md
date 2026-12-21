@@ -5,8 +5,8 @@ Map Studio creates editable basemaps for architecture, design and research. Sear
 ## Build a basemap
 
 1. **Area**. Select an area on the map. Use **Draw area** for a custom boundary or **Use map view** for the current extent.
-2. **Layers**. Choose buildings, streets, water, greenery, and terrain. Set line weights and colours under **Layer styles**. Contour intervals depend on the available elevation source.
-3. **Layout**. Set an exact map scale, sheet size, and crop geometry. Pan or zoom within the selected area. Save map settings to return to them later.
+2. **Layers**. Choose a palette and enable the map layers you want. Under **Contours**, select the terrain source and contour interval. GEM-15 supplies a 15 m horizontal elevation grid, and a 10 m contour interval means 10 m of elevation change between lines. Auto selects an interval for the crop. Use **Layer styles** for line weights and colours.
+3. **Layout**. New maps start in landscape. Choose a paper size, aspect ratio, or custom dimensions. The tab also exposes crop, coordinates, scale, and raster resolution. Save map settings to return to them later.
 4. **Export**. Download the map as individual files or as a layered Illustrator package.
 
 | Format | Contents |
@@ -21,7 +21,7 @@ Extract the complete ZIP and open `Start here.txt`. `CAD coordinates.json` recor
 
 ## Geographic data
 
-Building footprints use the [ODbL subset of Global Building Atlas](https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon). OpenStreetMap supplies streets and other context through Protomaps. The **Retry street data** action is available after a street fetch fails. Natural Earth supplies the world overview. Elevation sources include Copernicus DEM, Google GEM-15 and, for some wide areas, NOAA ETOPO. Export credits identify the sources used.
+Building footprints use the [ODbL subset of Global Building Atlas](https://huggingface.co/datasets/zhu-xlab/GBA.ODbLPolygon). OpenStreetMap supplies streets and other context through Protomaps. The **Retry street data** action is available after a street fetch fails. Natural Earth supplies the world overview. Elevation sources include Copernicus DEM, Google GEM-15 and, for some wide areas, NOAA ETOPO. Export credits identify the selected crop and layers, along with their source citations and rights.
 
 This dataset is produced by Google. GEM-15 v1.1 is licensed under CC BY 4.0.
 
