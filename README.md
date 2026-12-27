@@ -6,7 +6,7 @@ Map Studio creates editable basemaps for architecture, design and research. Expl
 
 A three-step quick guide opens on the first visit to the workspace. Close it with × or Escape, and reopen it anytime from **About Map Studio → Quick guide**.
 
-1. **Area**. Drag to rotate the globe. Zoom in to see streets with English labels, search for a city or country, or enter latitude and longitude. The metric scale bar in the map’s lower-right corner updates as you move and zoom. Choose **Draw area** to draw a rectangle top-down, or **Use map view** for the current extent. Select **Create basemap** to open the editor.
+1. **Area**. Drag to rotate the globe. Zoom in to see streets with English labels, search for a city or country, or enter latitude and longitude. The metric scale bar sits at the lower right, aligned with the area panel, and updates as you move and zoom. Choose **Draw area** to draw a rectangle top-down, or **Use map view** for the current extent. Select **Create basemap** to open the editor.
 2. **Layers**. This tab opens first. Set the palette and background in **Appearance**, then turn map layers on or off. Use **Layer styles** for per-layer colours and line weights.
 3. **Layout**. New maps start in landscape. **Sheet size** offers paper presets, custom dimensions, and ratios including 16:9, 16:10, 21:9, 3:2, 4:3, and 1:1. Set the shape, crop, centre, print scale, margins, scale bar, reference grid, and raster resolution in this tab. The editor keeps the crop inside available map data as you pan, zoom, or change the layout. Saved maps and exports use the fitted crop.
 4. **Export**. Download an individual format or choose **ZIP** for the complete package. Use **Saved maps** to keep or reopen your settings.
