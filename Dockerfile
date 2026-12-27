@@ -22,7 +22,11 @@ RUN micromamba install --yes --name base \
       qgis=3.44.15 python=3.13 libgdal-arrow-parquet shapely requests numpy scipy curl \
     && micromamba clean --all --yes
 
-ENV QT_QPA_PLATFORM=offscreen \
+RUN micromamba create --yes --name hydrology --channel conda-forge grass=8.5 \
+    && micromamba clean --all --yes
+
+ENV MAP_STUDIO_GRASS=/opt/conda/envs/hydrology/bin/grass \
+    QT_QPA_PLATFORM=offscreen \
     QGIS_PREFIX_PATH=/opt/conda \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -43,4 +47,4 @@ RUN micromamba run --name base python -m zipfile -e /tmp/map-studio-source.zip /
     && rm /tmp/map-studio-source.zip
 
 EXPOSE 10000
-CMD ["python", "studio.py"]
+CMD ["python", "studio.py", "--bind", "0.0.0.0"]
